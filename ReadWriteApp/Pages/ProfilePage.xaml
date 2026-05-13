@@ -50,7 +50,7 @@
                       GridLinesVisibility="None" BorderThickness="0" Background="White">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Книга" Binding="{Binding Book.Title}" Width="*"/>
-                    <DataGridTextColumn Header="Рейтинг (1-10)" Binding="{Binding Rating}" Width="100"/>
+                    <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="100"/>
                     <DataGridTextColumn Header="Текст отзыва" Binding="{Binding Text}" Width="2*"/>
                 </DataGrid.Columns>
             </DataGrid>
