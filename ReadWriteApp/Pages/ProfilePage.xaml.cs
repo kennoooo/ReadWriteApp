@@ -10,67 +10,54 @@ namespace ReadWriteApp.Pages
         public ProfilePage()
         {
             InitializeComponent();
-            LoadUserData();
-        }
 
-        private void LoadUserData()
-        {
-            // Берем данные из нашего Core.CurrentUser
-            var user = Core.CurrentUser;
-            if (user == null) return;
+            var u = Core.CurrentUser;
 
-            // Заполняем текстовые поля
-            TxtName.Text = user.DisplayName;
-            TxtLogin.Text = user.Login;
-            TxtEmail.Text = user.Email;
+            NameTb.Text = u.DisplayName;
+            LoginTb.Text = u.Login;
+            EmailTb.Text = u.Email;
+            RoleTb.Text = u.Role.Name;
 
-            // Если роль загружена вместе с пользователем, выводим её имя
-            if (user.Role != null)
-                TxtRole.Text = user.Role.Name;
+            ReviewsGrid.ItemsSource = Core.DB.Review
+                .Where(x => x.UserId == u.Id)
+                .ToList();
 
-            // Если пользователь уже автор или админ, прячем кнопку заявки
-            if (user.RoleId == 2 || user.RoleId == 3)
+            if (u.IsFrozen == true)
             {
-                BtnRequestAuthor.Visibility = Visibility.Collapsed;
+                FrozenTb.Text = "Аккаунт заморожен";
             }
-
-            // Загружаем отзывы текущего пользователя из БД
-            var userReviews = Core.DB.Review.Where(r => r.UserId == user.Id).ToList();
-            ReviewsGrid.ItemsSource = userReviews;
         }
 
         private void RequestAuthor_Click(object sender, RoutedEventArgs e)
         {
-            int userId = Core.CurrentUser.Id;
-
-            // Проверяем, нет ли уже такой заявки в БД
-            var existingRequest = Core.DB.AuthorRequest.FirstOrDefault(r => r.UserId == userId);
-
-            if (existingRequest != null)
+            AuthorRequest ar = new AuthorRequest()
             {
-                MessageBox.Show($"Ваша заявка уже отправлена. Текущий статус: {existingRequest.Status}");
-                return;
-            }
+                UserId = Core.CurrentUser.Id,
+                Status = "Pending",
+                CreationDate = DateTime.Now
+            };
 
-            // СОЗДАНИЕ И ЗАПИСЬ ДАННЫХ В БД
-            try
+            Core.DB.AuthorRequest.Add(ar);
+            Core.DB.SaveChanges();
+
+            MessageBox.Show("Заявка отправлена");
+        }
+
+        private void Unfreeze_Click(object sender, RoutedEventArgs e)
+        {
+            UnfreezeRequest ur = new UnfreezeRequest()
             {
-                AuthorRequest newRequest = new AuthorRequest
-                {
-                    UserId = userId,
-                    Status = "Pending",
-                    CreationDate = DateTime.Now
-                };
+                TargetType = "User",
+                TargetId = Core.CurrentUser.Id,
+                Reason = ReasonBox.Text,
+                Status = "Pending",
+                CreationDate = DateTime.Now
+            };
 
-                Core.DB.AuthorRequest.Add(newRequest); // Добавляем в контекст
-                Core.DB.SaveChanges();                 // Сохраняем в SQL Server
+            Core.DB.UnfreezeRequest.Add(ur);
+            Core.DB.SaveChanges();
 
-                MessageBox.Show("Заявка успешно отправлена на рассмотрение администратору!");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Ошибка при отправке заявки: " + ex.Message);
-            }
+            MessageBox.Show("Заявка отправлена");
         }
     }
 }

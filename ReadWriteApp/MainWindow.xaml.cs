@@ -8,29 +8,59 @@ namespace ReadWriteApp
         public MainWindow()
         {
             InitializeComponent();
-            // При старте приложения открываем страницу авторизации
             MainFrame.Navigate(new LoginPage());
         }
 
-        private void NavCatalog_Click(object sender, RoutedEventArgs e)
+        public void UpdateMenu()
         {
-            if (Core.CurrentUser != null)
-                MainFrame.Navigate(new CatalogPage());
-            else
-                MessageBox.Show("Сначала войдите в систему.");
+            if (Core.CurrentUser == null)
+                return;
+
+            BtnAdmin.Visibility = Core.CurrentUser.RoleId == 3
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            BtnAuthor.Visibility = Core.CurrentUser.RoleId == 2
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            BtnFrozen.Visibility = Core.CurrentUser.IsFrozen == true
+                ? Visibility.Visible
+                : Visibility.Collapsed;
         }
 
-        private void NavProfile_Click(object sender, RoutedEventArgs e)
+        private void BtnCatalog_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser != null)
-                MainFrame.Navigate(new ProfilePage());
-            else
-                MessageBox.Show("Сначала войдите в систему.");
+            MainFrame.Navigate(new CatalogPage());
         }
 
-        private void NavLogout_Click(object sender, RoutedEventArgs e)
+        private void BtnLists_Click(object sender, RoutedEventArgs e)
         {
-            // Очищаем текущего пользователя и возвращаемся на экран логина
+            MainFrame.Navigate(new ReadingListPage());
+        }
+
+        private void BtnProfile_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new ProfilePage());
+        }
+
+        private void BtnAuthor_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new AuthorPage());
+        }
+
+        private void BtnAdmin_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new AdminPage());
+        }
+
+        private void BtnFrozen_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new FrozenPage());
+        }
+
+        private void BtnExit_Click(object sender, RoutedEventArgs e)
+        {
             Core.CurrentUser = null;
             MainFrame.Navigate(new LoginPage());
         }

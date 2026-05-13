@@ -13,30 +13,26 @@ namespace ReadWriteApp.Pages
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
-            string login = LoginBox.Text;
-            string password = PasswordBox.Password;
+            var user = Core.DB.User.FirstOrDefault(x =>
+                x.Login == TbLogin.Text &&
+                x.Password == TbPassword.Password);
 
-            // Запрашиваем пользователя из БД
-            var user = Core.DB.User.FirstOrDefault(u => u.Login == login && u.Password == password);
-
-            if (user != null)
+            if (user == null)
             {
-                if (user.IsFrozen == true)
-                {
-                    MessageBox.Show("Ваш аккаунт заморожен.");
-                    return;
-                }
-
-                // Успешный вход - сохраняем пользователя глобально
-                Core.CurrentUser = user;
-
-                // Переходим в каталог
-                this.NavigationService.Navigate(new CatalogPage());
+                MessageBox.Show("Неверный логин или пароль");
+                return;
             }
-            else
-            {
-                MessageBox.Show("Неверный логин или пароль.");
-            }
+
+            Core.CurrentUser = user;
+
+            MainWindow mw = (MainWindow)Application.Current.MainWindow;
+            mw.UpdateMenu();
+            mw.MainFrame.Navigate(new CatalogPage());
+        }
+
+        private void Register_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new RegisterPage());
         }
     }
 }

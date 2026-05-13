@@ -13,10 +13,10 @@ namespace ReadWriteApp
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class ReadWriteDbEntities : DbContext
+    public partial class ReadWriteDbEntities4 : DbContext
     {
-        public ReadWriteDbEntities()
-            : base("name=ReadWriteDbEntities")
+        public ReadWriteDbEntities4()
+            : base("name=ReadWriteDbEntities4")
         {
         }
     

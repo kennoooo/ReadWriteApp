@@ -9,7 +9,7 @@ namespace ReadWriteApp
     public static class Core
     {
 
-        public static ReadWriteDbEntities DB = new ReadWriteDbEntities();
+        public static ReadWriteDbEntities4 DB = new ReadWriteDbEntities4();
 
         public static User CurrentUser;
     }

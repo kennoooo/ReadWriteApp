@@ -511,7 +511,7 @@
           <End Role="Book" Type="Self.Book" Multiplicity="*" />
           <End Role="Genre" Type="Self.Genre" Multiplicity="*" />
         </Association>
-        <EntityContainer Name="ReadWriteDbEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="ReadWriteDbEntities4" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="AuthorRequest" EntityType="Self.AuthorRequest" />
           <EntitySet Name="Book" EntityType="Self.Book" />
           <EntitySet Name="Complaint" EntityType="Self.Complaint" />
@@ -564,7 +564,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище ReadWriteDbModelContainer" CdmEntityContainer="ReadWriteDbEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ReadWriteDbModelContainer" CdmEntityContainer="ReadWriteDbEntities4">
           <EntitySetMapping Name="AuthorRequest">
             <EntityTypeMapping TypeName="ReadWriteDbModel.AuthorRequest">
               <MappingFragment StoreEntitySet="AuthorRequest">
