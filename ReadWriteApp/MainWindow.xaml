@@ -14,48 +14,48 @@
             <StackPanel Margin="5">
 
                 <Button x:Name="BtnCatalog"
-                        Content="📚"
+                        Content="Каталог"
                         Height="60"
                         Margin="0,10"
                         ToolTip="Каталог"
                         Click="BtnCatalog_Click"/>
 
                 <Button x:Name="BtnLists"
-                        Content="📖"
+                        Content="Список"
                         Height="60"
                         Margin="0,10"
                         ToolTip="Списки книг"
                         Click="BtnLists_Click"/>
 
                 <Button x:Name="BtnAuthor"
-                        Content="✍"
+                        Content="Автор"
                         Height="60"
                         Margin="0,10"
                         ToolTip="Автор"
                         Click="BtnAuthor_Click"/>
 
                 <Button x:Name="BtnAdmin"
-                        Content="⚙"
+                        Content="Админ"
                         Height="60"
                         Margin="0,10"
                         ToolTip="Администрирование"
                         Click="BtnAdmin_Click"/>
 
                 <Button x:Name="BtnFrozen"
-                        Content="❄"
+                        Content="Заморозка"
                         Height="60"
                         Margin="0,10"
                         ToolTip="Заморозка"
                         Click="BtnFrozen_Click"/>
 
                 <Button x:Name="BtnProfile"
-                        Content="👤"
+                        Content="Профиль"
                         Height="60"
                         Margin="0,10"
                         ToolTip="Профиль"
                         Click="BtnProfile_Click"/>
 
-                <Button Content="🚪"
+                <Button Content="Выход"
                         Height="60"
                         Margin="0,50,0,0"
                         ToolTip="Выход"
