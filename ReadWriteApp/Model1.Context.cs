@@ -13,10 +13,10 @@ namespace ReadWriteApp
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class ReadWriteDbEntities4 : DbContext
+    public partial class UPEntities : DbContext
     {
-        public ReadWriteDbEntities4()
-            : base("name=ReadWriteDbEntities4")
+        public UPEntities()
+            : base("name=UPEntities")
         {
         }
     
@@ -25,13 +25,13 @@ namespace ReadWriteApp
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<AuthorRequest> AuthorRequest { get; set; }
         public virtual DbSet<Book> Book { get; set; }
         public virtual DbSet<Complaint> Complaint { get; set; }
         public virtual DbSet<Genre> Genre { get; set; }
         public virtual DbSet<ReadingList> ReadingList { get; set; }
         public virtual DbSet<Review> Review { get; set; }
         public virtual DbSet<Role> Role { get; set; }
+        public virtual DbSet<RoleRequest> RoleRequest { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<UnfreezeRequest> UnfreezeRequest { get; set; }
         public virtual DbSet<User> User { get; set; }

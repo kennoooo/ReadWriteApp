@@ -14,14 +14,22 @@ namespace ReadWriteApp
     
     public partial class Review
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Review()
+        {
+            this.Complaint = new HashSet<Complaint>();
+        }
+    
         public int Id { get; set; }
         public int UserId { get; set; }
         public int BookId { get; set; }
-        public string Text { get; set; }
+        public string ReviewText { get; set; }
         public int Rating { get; set; }
-        public Nullable<System.DateTime> CreationDate { get; set; }
+        public System.DateTime CreatedAt { get; set; }
     
         public virtual Book Book { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Complaint> Complaint { get; set; }
         public virtual User User { get; set; }
     }
 }

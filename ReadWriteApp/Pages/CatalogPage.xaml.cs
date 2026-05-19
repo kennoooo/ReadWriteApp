@@ -1,146 +1,80 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Navigation;
 
 namespace ReadWriteApp.Pages
 {
     public partial class CatalogPage : Page
     {
-        private List<Book> books = new List<Book>();
-
         public CatalogPage()
         {
             InitializeComponent();
-
             LoadGenres();
-
-            if (SortBox.SelectedIndex < 0)
-                SortBox.SelectedIndex = 0;
-
+            SortBox.SelectedIndex = 0;
             UpdateList();
         }
 
         private void LoadGenres()
         {
             GenreBox.Items.Clear();
-
-            GenreBox.Items.Add(new ComboBoxItem
-            {
-                Content = "Все жанры",
-                Tag = 0
-            });
-
+            GenreBox.Items.Add(new ComboBoxItem { Content = "Все жанры", Tag = 0 });
             foreach (var genre in Core.DB.Genre.ToList())
             {
-                GenreBox.Items.Add(new ComboBoxItem
-                {
-                    Content = genre.Name,
-                    Tag = genre.Id
-                });
+                GenreBox.Items.Add(new ComboBoxItem { Content = genre.GenreName, Tag = genre.Id });
             }
-
             GenreBox.SelectedIndex = 0;
+        }
+
+        private void Filter_Changed(object sender, RoutedEventArgs e)
+        {
+            UpdateList();
         }
 
         private void UpdateList()
         {
-            books = Core.DB.Book
-                .Where(b => b.IsFrozen == false)
-                .ToList();
+            if (GenreBox.SelectedItem == null || SortBox.SelectedItem == null) return;
 
-            // поиск
+            var books = Core.DB.Book.Where(b => !b.IsFrozen).ToList();
+
             if (!string.IsNullOrWhiteSpace(SearchBox.Text))
             {
                 string search = SearchBox.Text.ToLower();
-
-                books = books.Where(b =>
-                    (b.Title ?? "").ToLower().Contains(search)
-                ).ToList();
+                books = books.Where(b => b.Title.ToLower().Contains(search) || b.User.DisplayName.ToLower().Contains(search)).ToList();
             }
 
-            // фильтр жанров
             var selectedGenre = GenreBox.SelectedItem as ComboBoxItem;
-
-            if (selectedGenre != null &&
-                selectedGenre.Tag != null &&
-                (int)selectedGenre.Tag != 0)
+            if (selectedGenre.Tag != null && (int)selectedGenre.Tag != 0)
             {
                 int genreId = (int)selectedGenre.Tag;
-
-                books = books.Where(b =>
-                    b.Genre.Any(g => g.Id == genreId)
-                ).ToList();
+                books = books.Where(b => b.Genre.Any(g => g.Id == genreId)).ToList();
             }
 
-            // сортировка
             if (SortBox.SelectedIndex == 0)
             {
                 books = books.OrderBy(b => b.Title).ToList();
             }
             else
             {
-                books = books.OrderByDescending(b =>
-                    Core.DB.Review
-                    .Where(r => r.BookId == b.Id)
-                    .Select(r => (double?)r.Rating)
-                    .DefaultIfEmpty(0)
-                    .Average()
-                ).ToList();
+                books = books.OrderByDescending(b => b.Review.Any() ? b.Review.Average(r => r.Rating) : 0).ToList();
             }
 
             BooksGrid.ItemsSource = books;
         }
 
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            UpdateList();
-        }
-
-        private void GenreBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            UpdateList();
-        }
-
-        private void SortBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            UpdateList();
-        }
-
         private void Open_Click(object sender, RoutedEventArgs e)
         {
-            Button btn = sender as Button;
-
-            if (btn == null)
-                return;
-
-            Book book = btn.Tag as Book;
-
-            if (book == null)
-                return;
-
+            var book = (sender as Button).DataContext as Book;
             NavigationService.Navigate(new BookPage(book));
         }
 
         private void AddToList_Click(object sender, RoutedEventArgs e)
         {
-            Button btn = sender as Button;
-
-            if (btn == null)
-                return;
-
-            Book book = btn.Tag as Book;
-
-            if (book == null)
-                return;
-
-            var exists = Core.DB.ReadingList.FirstOrDefault(x =>
-                x.UserId == Core.CurrentUser.Id &&
-                x.BookId == book.Id);
-
+            var book = (sender as Button).DataContext as Book;
+            var exists = Core.DB.ReadingList.FirstOrDefault(x => x.UserId == Core.CurrentUser.Id && x.BookId == book.Id);
             if (exists != null)
             {
-                MessageBox.Show("Книга уже есть в списке");
+                MessageBox.Show("Книга уже есть в вашем списке");
                 return;
             }
 
@@ -148,14 +82,11 @@ namespace ReadWriteApp.Pages
             {
                 UserId = Core.CurrentUser.Id,
                 BookId = book.Id,
-                Status = "Planned"
+                Status = "В планах"
             };
-
             Core.DB.ReadingList.Add(item);
-
             Core.DB.SaveChanges();
-
-            MessageBox.Show("Книга добавлена");
+            MessageBox.Show("Добавлено в список 'В планах'");
         }
     }
 }

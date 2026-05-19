@@ -12,12 +12,11 @@ namespace ReadWriteApp
     using System;
     using System.Collections.Generic;
     
-    public partial class AuthorRequest
+    public partial class RoleRequest
     {
         public int Id { get; set; }
         public int UserId { get; set; }
-        public string Status { get; set; }
-        public Nullable<System.DateTime> CreationDate { get; set; }
+        public System.DateTime CreatedAt { get; set; }
     
         public virtual User User { get; set; }
     }

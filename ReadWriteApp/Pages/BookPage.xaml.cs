@@ -2,29 +2,54 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 
 namespace ReadWriteApp.Pages
 {
     public partial class BookPage : Page
     {
-        Book currentBook;
+        private Book currentBook;
 
         public BookPage(Book book)
         {
             InitializeComponent();
             currentBook = book;
+            LoadBookData();
+        }
 
-            TitleTb.Text = book.Title;
-            DescTb.Text = book.Description;
-            ContentTb.Text = book.ContentText;
-            AuthorTb.Text = book.User.DisplayName;
+        private void LoadBookData()
+        {
+            TitleTb.Text = currentBook.Title;
+            AuthorTb.Text = "Автор: " + currentBook.User.DisplayName;
+            DescTb.Text = currentBook.Description;
+            ContentTb.Text = currentBook.TextContent;
 
-            if (book.Review.Any())
+            if (!string.IsNullOrWhiteSpace(currentBook.CoverPath))
             {
-                RatingTb.Text = book.Review.Average(x => x.Rating).ToString("0.0");
+                try
+                {
+                    BookCoverImg.Source = new BitmapImage(new Uri(currentBook.CoverPath, UriKind.Absolute));
+                }
+                catch
+                {
+                    BookCoverImg.Source = null;
+                }
             }
 
-            ReviewsGrid.ItemsSource = book.Review.ToList();
+            var genres = currentBook.Genre.Select(g => g.GenreName).ToList();
+            GenresTb.Text = "Жанры: " + string.Join(", ", genres);
+
+            if (currentBook.Review.Any())
+            {
+                RatingTb.Text = "Рейтинг: " + currentBook.Review.Average(x => x.Rating).ToString("0.0");
+            }
+            else
+            {
+                RatingTb.Text = "Рейтинг: Нет оценок";
+            }
+
+            ReviewsGrid.ItemsSource = currentBook.Review.ToList();
 
             if (Core.CurrentUser.RoleId != 3)
             {
@@ -32,50 +57,41 @@ namespace ReadWriteApp.Pages
             }
         }
 
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            if (NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
+        }
+
         private void FreezeBookBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser == null)
-            {
-                MessageBox.Show("Нет доступа");
-                return;
-            }
-
-            var book = this.DataContext as Book;
-
-            if (book == null)
-            {
-                MessageBox.Show("Книга не загружена");
-                return;
-            }
-
-            // заморозка (если админ)
-            if (Core.CurrentUser.RoleId != 3)
-            {
-                MessageBox.Show("Только админ может замораживать книги");
-                return;
-            }
-
-            book.IsFrozen = true;
+            currentBook.IsFrozen = true;
             Core.DB.SaveChanges();
-
             MessageBox.Show("Книга заморожена");
         }
 
         private void AddReview_Click(object sender, RoutedEventArgs e)
         {
+            if (!int.TryParse(RatingBox.Text, out int rating) || rating < 1 || rating > 10)
+            {
+                MessageBox.Show("Оценка должна быть числом от 1 до 10");
+                return;
+            }
+
             Review r = new Review()
             {
                 UserId = Core.CurrentUser.Id,
                 BookId = currentBook.Id,
-                Text = ReviewBox.Text,
-                Rating = Convert.ToInt32(RatingBox.Text)
+                ReviewText = ReviewBox.Text,
+                Rating = rating,
+                CreatedAt = DateTime.Now
             };
-
             Core.DB.Review.Add(r);
             Core.DB.SaveChanges();
-
             MessageBox.Show("Отзыв добавлен");
-            NavigationService.Navigate(new BookPage(currentBook));
+            LoadBookData();
         }
 
         private void ComplaintBook_Click(object sender, RoutedEventArgs e)
@@ -83,32 +99,38 @@ namespace ReadWriteApp.Pages
             Complaint c = new Complaint()
             {
                 UserId = Core.CurrentUser.Id,
-                TargetType = "Book",
-                TargetId = currentBook.Id,
+                BookId = currentBook.Id,
                 Reason = "Жалоба на книгу"
             };
-
             Core.DB.Complaint.Add(c);
             Core.DB.SaveChanges();
+            MessageBox.Show("Жалоба отправлена");
+        }
 
+        private void ComplaintAuthor_Click(object sender, RoutedEventArgs e)
+        {
+            Complaint c = new Complaint()
+            {
+                UserId = Core.CurrentUser.Id,
+                BookId = currentBook.Id,
+                Reason = "Жалоба на автора: " + currentBook.User.Login
+            };
+            Core.DB.Complaint.Add(c);
+            Core.DB.SaveChanges();
             MessageBox.Show("Жалоба отправлена");
         }
 
         private void ComplaintReview_Click(object sender, RoutedEventArgs e)
         {
-            Review review = (sender as Button).DataContext as Review;
-
+            var review = (sender as Button).DataContext as Review;
             Complaint c = new Complaint()
             {
                 UserId = Core.CurrentUser.Id,
-                TargetType = "Review",
-                TargetId = review.Id,
+                ReviewId = review.Id,
                 Reason = "Жалоба на отзыв"
             };
-
             Core.DB.Complaint.Add(c);
             Core.DB.SaveChanges();
-
             MessageBox.Show("Жалоба отправлена");
         }
     }

@@ -1,162 +1,82 @@
 ﻿<Page x:Class="ReadWriteApp.Pages.AdminPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
     <ScrollViewer>
+        <StackPanel Margin="10">
+            <TextBlock Text="Администрирование" FontSize="26" FontWeight="Bold" Margin="0,0,0,20"/>
 
-        <StackPanel Margin="20">
-
-            <TextBlock Text="Администрирование"
-                       FontSize="28"
-                       Margin="0,0,0,20"/>
-
-            <TextBlock Text="Жалобы"
-                       FontSize="22"/>
-
-            <DataGrid x:Name="ComplaintsGrid"
-                      Height="200"
-                      Margin="0,10"/>
-
-            <TextBlock Text="Заявки авторов"
-                       FontSize="22"
-                       Margin="0,20,0,10"/>
-
-            <DataGrid x:Name="RequestsGrid"
-                      Height="200"
-                      AutoGenerateColumns="False">
-
+            <TextBlock Text="Жалобы" FontSize="20" Margin="0,0,0,10"/>
+            <DataGrid x:Name="ComplaintsGrid" Height="200" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20">
                 <DataGrid.Columns>
-
-                    <DataGridTextColumn Header="Пользователь"
-                                        Binding="{Binding User.DisplayName}"
-                                        Width="*"/>
-
-                    <DataGridTextColumn Header="Статус"
-                                        Binding="{Binding Status}"
-                                        Width="100"/>
-
-                    <DataGridTemplateColumn Header="Одобрить">
-
+                    <DataGridTextColumn Header="Пользователь" Binding="{Binding User.Login}" Width="*"/>
+                    <DataGridTextColumn Header="Книга ID" Binding="{Binding BookId}" Width="80"/>
+                    <DataGridTextColumn Header="Отзыв ID" Binding="{Binding ReviewId}" Width="80"/>
+                    <DataGridTextColumn Header="Причина" Binding="{Binding Reason}" Width="2*"/>
+                    <DataGridTemplateColumn Header="Действие">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-
-                                <Button Content="Одобрить"
-                                        Click="ApproveAuthor_Click"/>
-
+                                <Button Content="Удалить жалобу" Click="DeleteComplaint_Click"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-
                     </DataGridTemplateColumn>
-
-                    <DataGridTemplateColumn Header="Отклонить">
-
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-
-                                <Button Content="Отклонить"
-                                        Click="RejectAuthor_Click"/>
-
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-
-                    </DataGridTemplateColumn>
-
                 </DataGrid.Columns>
-
             </DataGrid>
 
-            <TextBlock Text="Пользователи"
-                       FontSize="22"
-                       Margin="0,20,0,10"/>
-
-            <DataGrid x:Name="UsersGrid"
-                      Height="250"
-                      AutoGenerateColumns="False">
-
+            <TextBlock Text="Заявки на автора" FontSize="20" Margin="0,0,0,10"/>
+            <DataGrid x:Name="RequestsGrid" Height="200" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20">
                 <DataGrid.Columns>
-
-                    <DataGridTextColumn Header="Логин"
-                                        Binding="{Binding Login}"
-                                        Width="*"/>
-
-                    <DataGridTextColumn Header="Роль"
-                                        Binding="{Binding Role.Name}"
-                                        Width="*"/>
-
-                    <DataGridCheckBoxColumn Header="Заморожен"
-                                            Binding="{Binding IsFrozen}"
-                                            Width="100"/>
-
-                    <DataGridTemplateColumn Header="Заморозить">
-
+                    <DataGridTextColumn Header="Пользователь" Binding="{Binding User.Login}" Width="*"/>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt}" Width="150"/>
+                    <DataGridTemplateColumn Header="Решение">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-
-                                <Button Content="Заморозить"
-                                        Click="FreezeUser_Click"/>
-
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Одобрить" Padding="5" Margin="0,0,5,0" Click="ApproveAuthor_Click"/>
+                                    <Button Content="Отклонить" Padding="5" Click="RejectAuthor_Click"/>
+                                </StackPanel>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-
                     </DataGridTemplateColumn>
-
-                    <DataGridTemplateColumn Header="Пароль">
-
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-
-                                <Button Content="Сменить"
-                                        Click="ChangePassword_Click"/>
-
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-
-                    </DataGridTemplateColumn>
-
                 </DataGrid.Columns>
-
             </DataGrid>
 
-            <TextBlock Text="Разморозка"
-                       FontSize="22"
-                       Margin="0,20,0,10"/>
-
-            <DataGrid x:Name="UnfreezeGrid"
-                      Height="250"
-                      AutoGenerateColumns="False">
-
+            <TextBlock Text="Заявки на разморозку" FontSize="20" Margin="0,0,0,10"/>
+            <DataGrid x:Name="UnfreezeGrid" Height="200" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20">
                 <DataGrid.Columns>
-
-                    <DataGridTextColumn Header="Тип"
-                                        Binding="{Binding TargetType}"
-                                        Width="*"/>
-
-                    <DataGridTextColumn Header="Причина"
-                                        Binding="{Binding Reason}"
-                                        Width="2*"/>
-
-                    <DataGridTextColumn Header="Статус"
-                                        Binding="{Binding Status}"
-                                        Width="100"/>
-
-                    <DataGridTemplateColumn Header="Одобрить">
-
+                    <DataGridTextColumn Header="Тип" Binding="{Binding TargetType}" Width="100"/>
+                    <DataGridTextColumn Header="ID Цели" Binding="{Binding TargetId}" Width="80"/>
+                    <DataGridTextColumn Header="Причина" Binding="{Binding Reason}" Width="2*"/>
+                    <DataGridTemplateColumn Header="Решение">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-
-                                <Button Content="Одобрить"
-                                        Click="ApproveUnfreeze_Click"/>
-
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Одобрить" Padding="5" Margin="0,0,5,0" Click="ApproveUnfreeze_Click"/>
+                                    <Button Content="Отклонить" Padding="5" Click="RejectUnfreeze_Click"/>
+                                </StackPanel>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-
                     </DataGridTemplateColumn>
-
                 </DataGrid.Columns>
-
             </DataGrid>
 
+            <TextBlock Text="Управление пользователями" FontSize="20" Margin="0,0,0,10"/>
+            <DataGrid x:Name="UsersGrid" Height="250" AutoGenerateColumns="False" Margin="0,0,0,20">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="*"/>
+                    <DataGridTextColumn Header="Роль" Binding="{Binding Role.RoleName}" Width="100" IsReadOnly="True"/>
+                    <DataGridCheckBoxColumn Header="Заморожен" Binding="{Binding IsFrozen}" Width="80"/>
+                    <DataGridTemplateColumn Header="Действия">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Сохранить" Padding="5" Margin="0,0,5,0" Click="SaveUser_Click"/>
+                                    <Button Content="Сбросить пароль" Padding="5" Click="ResetPassword_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
         </StackPanel>
-
     </ScrollViewer>
 </Page>

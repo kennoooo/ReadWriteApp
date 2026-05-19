@@ -1,34 +1,13 @@
 ﻿<Page x:Class="ReadWriteApp.Pages.FrozenPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
-    <Grid Background="White">
-
-        <StackPanel Margin="20">
-
-            <TextBlock Text="Предупреждение"
-                       FontSize="28"
-                       Margin="0,0,0,20"/>
-
-            <TextBlock Text="Ваш аккаунт заморожен."
-                       FontSize="18"
-                       Foreground="Red"
-                       Margin="0,0,0,20"/>
-
-            <TextBlock Text="Причина оспаривания:"
-                       Margin="0,0,0,10"/>
-
-            <TextBox x:Name="ReasonBox"
-                     Height="120"
-                     AcceptsReturn="True"
-                     TextWrapping="Wrap"/>
-
-            <Button Content="Отправить заявку"
-                    Height="40"
-                    Margin="0,20,0,0"
-                    Click="Send_Click"/>
-
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="400">
+            <TextBlock Text="Внимание!" FontSize="28" FontWeight="Bold" Foreground="Red" TextAlignment="Center" Margin="0,0,0,20"/>
+            <TextBlock Text="Ваш аккаунт был заморожен администратором." FontSize="18" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,20"/>
+            <TextBlock Text="Причина оспаривания:" Margin="0,0,0,10"/>
+            <TextBox x:Name="ReasonBox" Height="100" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,20"/>
+            <Button Content="Отправить заявку на разморозку" Height="40" Click="Send_Click"/>
         </StackPanel>
-
     </Grid>
 </Page>

@@ -17,24 +17,22 @@ namespace ReadWriteApp
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public User()
         {
-            this.AuthorRequest = new HashSet<AuthorRequest>();
             this.Book = new HashSet<Book>();
             this.Complaint = new HashSet<Complaint>();
             this.ReadingList = new HashSet<ReadingList>();
             this.Review = new HashSet<Review>();
+            this.RoleRequest = new HashSet<RoleRequest>();
+            this.UnfreezeRequest = new HashSet<UnfreezeRequest>();
         }
     
         public int Id { get; set; }
-        public Nullable<System.DateTime> RegistrationDate { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
         public string Email { get; set; }
         public string DisplayName { get; set; }
         public int RoleId { get; set; }
-        public Nullable<bool> IsFrozen { get; set; }
+        public bool IsFrozen { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<AuthorRequest> AuthorRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Book> Book { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -44,5 +42,9 @@ namespace ReadWriteApp
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Review> Review { get; set; }
         public virtual Role Role { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<RoleRequest> RoleRequest { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<UnfreezeRequest> UnfreezeRequest { get; set; }
     }
 }

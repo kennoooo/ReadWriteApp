@@ -15,10 +15,11 @@ namespace ReadWriteApp
     public partial class UnfreezeRequest
     {
         public int Id { get; set; }
+        public int UserId { get; set; }
         public string TargetType { get; set; }
         public int TargetId { get; set; }
         public string Reason { get; set; }
-        public string Status { get; set; }
-        public Nullable<System.DateTime> CreationDate { get; set; }
+    
+        public virtual User User { get; set; }
     }
 }

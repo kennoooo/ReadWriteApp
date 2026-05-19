@@ -1,50 +1,42 @@
 ﻿<Page x:Class="ReadWriteApp.Pages.ReadingListPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
-    <Grid Margin="15">
-
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ReadingListPage">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <ComboBox x:Name="StatusBox"
-                  Width="200"
-                  Height="30"
-                  SelectionChanged="StatusBox_SelectionChanged"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <ComboBox x:Name="StatusBox" Width="200" Height="30" Margin="0,0,10,0" SelectionChanged="Filter_Changed"/>
+        </StackPanel>
 
-        <DataGrid x:Name="GridBooks"
-                  Grid.Row="1"
-                  Margin="0,10,0,0"
-                  AutoGenerateColumns="False">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="SearchBox" Width="200" Height="30" Margin="0,0,10,0" TextChanged="Filter_Changed"/>
+            <ComboBox x:Name="GenreBox" Width="150" Height="30" Margin="0,0,10,0" SelectionChanged="Filter_Changed"/>
+            <ComboBox x:Name="SortBox" Width="150" Height="30" SelectionChanged="Filter_Changed">
+                <ComboBoxItem Content="По названию"/>
+                <ComboBoxItem Content="По оценке"/>
+            </ComboBox>
+        </StackPanel>
 
+        <DataGrid x:Name="GridBooks" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
-
-                <DataGridTextColumn Header="Книга"
-                                    Binding="{Binding Book.Title}"
-                                    Width="2*"/>
-
-                <DataGridTextColumn Header="Статус"
-                                    Binding="{Binding Status}"
-                                    Width="*"/>
-
-                <DataGridTemplateColumn Header="Изменить">
-
+                <DataGridTextColumn Header="Название" Binding="{Binding Book.Title}" Width="2*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Book.User.DisplayName}" Width="*"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                <DataGridTemplateColumn Header="Сменить статус" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-
-                            <Button Content="Прочитано"
-                                    Click="Change_Click"/>
-
+                            <ComboBox SelectedValue="{Binding Status, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                      ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Page}, Path=Statuses}" 
+                                      Width="120" SelectionChanged="StatusChange_SelectionChanged"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-
                 </DataGridTemplateColumn>
-
             </DataGrid.Columns>
-
         </DataGrid>
-
     </Grid>
 </Page>

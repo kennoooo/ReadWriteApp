@@ -17,6 +17,7 @@ namespace ReadWriteApp
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Book()
         {
+            this.Complaint = new HashSet<Complaint>();
             this.ReadingList = new HashSet<ReadingList>();
             this.Review = new HashSet<Review>();
             this.Genre = new HashSet<Genre>();
@@ -26,11 +27,13 @@ namespace ReadWriteApp
         public string Title { get; set; }
         public string Description { get; set; }
         public string CoverPath { get; set; }
-        public string ContentText { get; set; }
+        public string TextContent { get; set; }
         public int AuthorId { get; set; }
-        public Nullable<bool> IsFrozen { get; set; }
+        public bool IsFrozen { get; set; }
     
         public virtual User User { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Complaint> Complaint { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ReadingList> ReadingList { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

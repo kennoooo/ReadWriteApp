@@ -1,6 +1,8 @@
 ﻿using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Navigation;
+using System.Data.Entity;
 
 namespace ReadWriteApp.Pages
 {
@@ -13,10 +15,9 @@ namespace ReadWriteApp.Pages
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
-            var user = Core.DB.User.FirstOrDefault(x =>
-                x.Login == TbLogin.Text &&
-                x.Password == TbPassword.Password);
-
+            var user = Core.DB.User
+                .Include(u => u.Role)
+                .FirstOrDefault(x => x.Login == TbLogin.Text && x.Password == TbPassword.Password);
             if (user == null)
             {
                 MessageBox.Show("Неверный логин или пароль");
@@ -24,10 +25,17 @@ namespace ReadWriteApp.Pages
             }
 
             Core.CurrentUser = user;
-
             MainWindow mw = (MainWindow)Application.Current.MainWindow;
             mw.UpdateMenu();
-            mw.MainFrame.Navigate(new CatalogPage());
+
+            if (user.IsFrozen)
+            {
+                NavigationService.Navigate(new FrozenPage());
+            }
+            else
+            {
+                NavigationService.Navigate(new CatalogPage());
+            }
         }
 
         private void Register_Click(object sender, RoutedEventArgs e)

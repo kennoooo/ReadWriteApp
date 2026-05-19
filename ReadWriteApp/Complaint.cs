@@ -16,11 +16,12 @@ namespace ReadWriteApp
     {
         public int Id { get; set; }
         public int UserId { get; set; }
-        public string TargetType { get; set; }
-        public int TargetId { get; set; }
+        public Nullable<int> BookId { get; set; }
+        public Nullable<int> ReviewId { get; set; }
         public string Reason { get; set; }
-        public Nullable<System.DateTime> CreationDate { get; set; }
     
+        public virtual Book Book { get; set; }
+        public virtual Review Review { get; set; }
         public virtual User User { get; set; }
     }
 }
